@@ -3,3 +3,4 @@
 .vscode
 /history_chat_users
 .env
+/vllm_docker/LLM_Models/*/
