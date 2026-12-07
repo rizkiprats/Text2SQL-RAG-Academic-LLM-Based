@@ -11,7 +11,7 @@ docker build --no-cache -t vllm-server:latest .
 
 # 3. Choose and run ONLY ONE of the compose configurations below:
 # Option A: If using HuggingFace sources
-docker compose -f docker-compose-hf.yml up --no-build -d
+docker compose -f docker-compose-hf.yaml up --no-build -d
 
 # Option B: If using local sources / custom volume deployment
-docker compose -f docker-compose.yml up --no-build -d
+docker compose -f docker-compose.yaml up --no-build -d
