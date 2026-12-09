@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
 # 2. Install vLLM
 RUN pip install --upgrade pip
 RUN pip install vllm==0.8.5.post1
+RUN pip install --no-cache-dir "transformers==4.51.3"
 
 # 3. Optional: Hugging Face cache
 ENV HF_HOME=/models/hf_cache
