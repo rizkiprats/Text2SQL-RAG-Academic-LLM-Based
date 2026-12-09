@@ -17,3 +17,21 @@ docker compose -f docker-compose-hf.yaml up --no-build -d
 # Option B: If using local sources / custom volume deployment
 docker compose -f docker-compose.yaml up --no-build
 docker compose -f docker-compose.yaml up --no-build -d
+
+# 4. For manually downloads llm models from huggingface to save in local storage
+# HuggingFace Login
+create access token in your huggingface account (Read Only Access Token recomended)
+copy the access token
+run command: huggingface-cli login
+then input the access token
+
+# Download the models
+run command:
+huggingface-cli download hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4 \
+    --local-dir ./LLM_Models/Meta-Llama-3.1-8B-Instruct-AWQ-INT4
+
+huggingface-cli download Qwen/Qwen2.5-7B-Instruct-AWQ \
+    --local-dir ./LLM_Models/Qwen2.5-7B-Instruct-AWQ
+
+huggingface-cli download Qwen/Qwen2.5-Coder-7B-Instruct-AWQ \
+    --local-dir ./LLM_Models/Qwen2.5-Coder-7B-Instruct-AWQ
